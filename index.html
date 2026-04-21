@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta – Estruturação de Marca | Dra. Alana &amp; Dra. Nataly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:    #8C4A3F;
+      --secondary:  #A65D4E;
+      --accent:     #D8A48F;
+      --bg:         #F5E9E4;
+      --bg-white:   #FDFAF8;
+      --text:       #1A1A1A;
+      --text-muted: #5A4E4A;
+      --border:     #E8D5CC;
+      --max-w:      1120px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-white);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── UTILITY ─────────────────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section--alt {
+      background: var(--bg);
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin: 24px 0 36px;
+    }
+
+    .divider--center { margin: 24px auto 36px; }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; }
+    h3 { font-size: 1.15rem; font-weight: 600; font-family: 'Inter', sans-serif; }
+
+    p { color: var(--text-muted); max-width: 60ch; line-height: 1.85; }
+
+    /* ── FADE IN ─────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── HEADER ──────────────────────────────────────── */
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    nav {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      background: var(--bg);
+      padding: 120px 0 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -80px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #D8A48F22 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #A65D4E18 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--secondary);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 52px;
+      line-height: 1.8;
+    }
+
+    .hero-phases {
+      display: flex;
+      gap: 0;
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+    }
+
+    .hero-phase {
+      flex: 1;
+      padding-right: 32px;
+    }
+
+    .hero-phase:not(:last-child) {
+      border-right: 1px solid var(--border);
+      margin-right: 32px;
+    }
+
+    .hero-phase .num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero-phase h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-phase p {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: none;
+      line-height: 1.6;
+    }
+
+    /* ── BUTTON ──────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 16px 36px;
+      border-radius: 4px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #72392E;
+      transform: translateY(-1px);
+    }
+
+    .btn svg { flex-shrink: 0; }
+
+    /* ── INTRO ───────────────────────────────────────── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .intro-right p + p { margin-top: 20px; }
+
+    .intro-quote {
+      border-left: 2px solid var(--accent);
+      padding-left: 24px;
+      margin-top: 36px;
+    }
+
+    .intro-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    /* ── MODEL ───────────────────────────────────────── */
+    .model-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 52px 48px;
+      margin-top: 56px;
+    }
+
+    .model-card-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .model-card p { max-width: none; }
+
+    .model-list {
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .model-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .model-list li:last-child { border-bottom: none; }
+
+    .model-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 9px;
+    }
+
+    .model-prices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .price-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px #8C4A3F12;
+    }
+
+    .price-card .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .price-card .per {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .price-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ── DIAGNOSIS ───────────────────────────────────── */
+    .diag-intro { max-width: 600px; margin-bottom: 56px; }
+    .diag-intro p { max-width: none; }
+    .diag-intro p + p { margin-top: 18px; }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .diag-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 28px 24px;
+      transition: box-shadow 0.25s;
+    }
+
+    .diag-card:hover {
+      box-shadow: 0 8px 32px #8C4A3F0F;
+    }
+
+    .diag-card h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .diag-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: none;
+    }
+
+    /* ── REQUIREMENTS ────────────────────────────────── */
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 56px;
+    }
+
+    .req-list {
+      list-style: none;
+    }
+
+    .req-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .req-list li:first-child { border-top: 1px solid var(--border); }
+
+    .req-num {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      padding-top: 3px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .req-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .req-text span {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .req-note {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px;
+    }
+
+    .req-note .label { margin-bottom: 16px; }
+
+    .req-note p { font-size: 14px; max-width: none; }
+    .req-note p + p { margin-top: 14px; }
+
+    /* ── NEXT STEPS ──────────────────────────────────── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 56px;
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 32px;
+    }
+
+    .step-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .step-card p { font-size: 14px; max-width: none; line-height: 1.75; }
+
+    /* ── EXPECTATION ─────────────────────────────────── */
+    .expect-center { text-align: center; max-width: 680px; margin: 0 auto; }
+    .expect-center p { margin: 0 auto; }
+
+    .expect-pillars {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+
+    .pillar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 12px 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .expect-statement {
+      max-width: 600px;
+      margin: 56px auto 0;
+      text-align: center;
+    }
+
+    .expect-statement p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--secondary);
+      line-height: 1.7;
+    }
+
+    /* ── CLOSING ─────────────────────────────────────── */
+    .closing {
+      background: var(--bg);
+      padding: 110px 0;
+    }
+
+    .closing-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .closing-salutation {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 36px;
+      font-weight: 600;
+    }
+
+    .closing p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      max-width: none;
+      margin: 0 auto;
+    }
+
+    .closing p + p { margin-top: 20px; }
+
+    .closing .divider { margin: 36px auto; }
+
+    .closing .cta-area {
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--bg-white);
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: none;
+    }
+
+    footer .signature {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      .section { padding: 72px 0; }
+      .hero { padding: 80px 0 72px; }
+      .container { padding: 0 24px; }
+
+      .intro-grid,
+      .model-card-top,
+      .req-grid,
+      .steps-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .hero-phases { flex-direction: column; gap: 32px; }
+      .hero-phase:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border); margin-right: 0; padding-right: 0; padding-bottom: 32px; }
+
+      .diag-grid { grid-template-columns: 1fr 1fr; }
+      .model-prices { grid-template-columns: 1fr; gap: 12px; }
+
+      .model-card { padding: 36px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+
+      .diag-grid { grid-template-columns: 1fr; }
+      .expect-pillars { gap: 12px; }
+      .pillar { padding: 10px 20px; }
+
+      footer .container { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        Dra. Alana &amp; Dra. Nataly
+        <span>Proposta de Marca Jurídica</span>
+      </div>
+      <nav>2025</nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="fade-in">
+        <div class="hero-eyebrow">Proposta Exclusiva</div>
+        <h1>Estruturação de Marca<br />e <em>Posicionamento Estratégico</em></h1>
+        <p class="hero-sub">
+          Um processo cuidadoso, estruturado em quatro etapas, para construir
+          uma presença sólida, coerente e sustentável no mercado jurídico.
+        </p>
+        <a href="#encerramento" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Agendar conversa pelo WhatsApp
+        </a>
+      </div>
+
+      <div class="hero-phases fade-in">
+        <div class="hero-phase">
+          <div class="num">01</div>
+          <h3>Diagnóstico</h3>
+          <p>Análise profunda do cenário atual e da direção estratégica da marca.</p>
+        </div>
+        <div class="hero-phase">
+          <div class="num">02</div>
+          <h3>Estratégia</h3>
+          <p>Definição do posicionamento, arquétipo e tom de comunicação.</p>
+        </div>
+        <div class="hero-phase">
+          <div class="num">03</div>
+          <h3>Execução</h3>
+          <p>Construção prática da presença digital e materiais institucionais.</p>
+        </div>
+        <div class="hero-phase">
+          <div class="num">04</div>
+          <h3>Acompanhamento</h3>
+          <p>Monitoramento contínuo para garantir consistência e crescimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section" id="introducao">
+    <div class="container">
+      <div class="intro-grid">
+
+        <div class="fade-in">
+          <div class="label">Introdução</div>
+          <h2>Uma marca construída com clareza e intenção</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="intro-right fade-in">
+          <p>
+            Este projeto tem como objetivo estruturar, de forma estratégica,
+            a presença digital e o posicionamento do escritório da Doutora Alana
+            e da Doutora Nataly.
+          </p>
+          <p>
+            Não se trata de um processo imediato ou superficial.
+            A construção de uma marca sólida exige <strong>clareza,
+            consistência e continuidade</strong>.
+          </p>
+          <p>
+            Neste primeiro momento, o foco estará totalmente concentrado
+            na fase de diagnóstico — a base que sustentará todas as
+            decisões seguintes.
+          </p>
+          <div class="intro-quote">
+            <p>"Cada etapa será apresentada no momento certo, com direcionamento prático e aplicável."</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT MODEL -->
+  <section class="section section--alt" id="modelo">
+    <div class="container">
+
+      <div class="fade-in">
+        <div class="label">Modelo do Projeto</div>
+        <h2>Sem custo direto de contratação</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="model-card fade-in">
+        <div class="model-card-top">
+
+          <div>
+            <p>
+              Este projeto não possui custo direto de contratação.
+              No entanto, para que a marca possa ser construída com qualidade,
+              será necessário criar uma <strong>reserva mensal</strong> destinada
+              exclusivamente ao desenvolvimento do escritório.
+            </p>
+            <ul class="model-list">
+              <li>Registro de domínio e hospedagem</li>
+              <li>Ferramentas necessárias</li>
+              <li>Investimentos em tráfego pago</li>
+              <li>Materiais institucionais</li>
+              <li>Estrutura digital e operacional</li>
+            </ul>
+          </div>
+
+          <div>
+            <p>
+              A gestão desse valor será feita pela Doutora Alana e pela
+              Doutora Nataly, com <strong>total controle e transparência</strong>.
+            </p>
+            <p style="margin-top: 18px;">
+              Esse valor não é um custo — é um <strong>investimento direto
+              na construção da própria marca</strong>. Com o tempo, essa
+              reserva permitirá que o escritório tenha estrutura, presença
+              e autonomia, gerando crescimento consistente e maior liberdade
+              profissional no longo prazo.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="model-prices">
+          <div class="price-card">
+            <span class="amount">R$ 350</span>
+            <span class="per">por mês / por sócia</span>
+          </div>
+          <div class="price-card">
+            <span class="amount">R$ 400</span>
+            <span class="per">por mês / por sócia</span>
+          </div>
+          <div class="price-card">
+            <span class="amount">R$ 500</span>
+            <span class="per">por mês / por sócia</span>
+          </div>
+        </div>
+
+        <p class="price-note">
+          Valores de referência para a reserva mensal da marca. A definição
+          fica a critério de vocês.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section class="section" id="diagnostico">
+    <div class="container">
+
+      <div class="diag-intro fade-in">
+        <div class="label">Etapa 1</div>
+        <h2>Diagnóstico</h2>
+        <div class="divider"></div>
+        <p>
+          O diagnóstico é a fase mais importante de todo o processo.
+          É aqui que será feita uma análise profunda do cenário atual,
+          das oportunidades e da direção estratégica da marca.
+        </p>
+        <p style="margin-top: 18px;">
+          O objetivo não é apenas entender o que existe hoje, mas principalmente
+          <strong>definir com clareza o que deve ser construído</strong>.
+          Essa fase será conduzida através de conversas estruturadas e direcionadas,
+          com o objetivo de extrair o máximo de clareza possível antes de qualquer execução.
+        </p>
+      </div>
+
+      <div class="diag-grid">
+        <div class="diag-card fade-in">
+          <h3>Contexto &amp; Momento</h3>
+          <p>Análise do cenário atual e do momento profissional de cada sócia.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Objetivos</h3>
+          <p>Mapeamento de objetivos individuais e do escritório como um todo.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Público &amp; Mercado</h3>
+          <p>Definição do público desejado e posicionamento de mercado.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Proposta de Valor</h3>
+          <p>O que diferencia o escritório e como isso deve ser comunicado.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Análise de Concorrência</h3>
+          <p>Estudo de referências e identificação de oportunidades de diferenciação.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Arquétipos &amp; Tom</h3>
+          <p>Definição dos arquétipos de marca e da voz de comunicação do escritório.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Stakeholders</h3>
+          <p>Mapeamento de clientes, parceiros e influências externas relevantes.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Autoridade &amp; Diferenciação</h3>
+          <p>Como a percepção de autoridade será construída e sustentada ao longo do tempo.</p>
+        </div>
+        <div class="diag-card fade-in">
+          <h3>Estratégia de Comunicação</h3>
+          <p>Diretrizes preliminares para os canais e formatos mais alinhados ao perfil do escritório.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section class="section section--alt" id="requisitos">
+    <div class="container">
+
+      <div class="fade-in">
+        <div class="label">O que será necessário</div>
+        <h2>Para um diagnóstico bem construído</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="req-grid">
+
+        <ul class="req-list fade-in">
+          <li>
+            <span class="req-num">01</span>
+            <div class="req-text">
+              <strong>Participação ativa</strong>
+              <span>Presença e engajamento nas conversas estruturadas ao longo do processo.</span>
+            </div>
+          </li>
+          <li>
+            <span class="req-num">02</span>
+            <div class="req-text">
+              <strong>Clareza de objetivos</strong>
+              <span>Reflexão sobre metas pessoais e profissionais de cada sócia.</span>
+            </div>
+          </li>
+          <li>
+            <span class="req-num">03</span>
+            <div class="req-text">
+              <strong>Comprometimento</strong>
+              <span>Dedicação ao processo com consistência e continuidade.</span>
+            </div>
+          </li>
+          <li>
+            <span class="req-num">04</span>
+            <div class="req-text">
+              <strong>Reserva mensal organizada</strong>
+              <span>Definição e organização do valor mensal destinado à marca.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="req-note fade-in">
+          <div class="label">Conteúdo de apoio</div>
+          <p>
+            Ao longo do processo, será recomendado o consumo gradual de
+            conteúdos sobre marketing jurídico e posicionamento, para
+            facilitar a compreensão das próximas etapas.
+          </p>
+          <p>
+            Será disponibilizada uma curadoria de materiais — podcasts,
+            vídeos e outros conteúdos de apoio — para enriquecer o processo
+            e preparar o terreno para as fases seguintes.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section class="section" id="proximas-etapas">
+    <div class="container">
+
+      <div class="fade-in" style="max-width: 560px;">
+        <div class="label">Próximas Etapas</div>
+        <h2>Progressivo e intencionado</h2>
+        <div class="divider"></div>
+        <p>
+          As etapas de estratégia, execução e acompanhamento serão
+          apresentadas de forma progressiva, conforme o projeto evolui.
+          Isso é intencional.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card fade-in">
+          <h3>Estratégia</h3>
+          <p>
+            Com a base do diagnóstico consolidada, a estratégia será construída
+            de forma precisa — sem achismos, sem atalhos. Cada decisão terá
+            fundamento claro.
+          </p>
+        </div>
+        <div class="step-card fade-in">
+          <h3>Execução</h3>
+          <p>
+            A execução será orientada pelos dados levantados nas etapas anteriores,
+            garantindo que cada ação esteja alinhada ao posicionamento definido.
+          </p>
+        </div>
+        <div class="step-card fade-in">
+          <h3>Acompanhamento</h3>
+          <p>
+            O processo não termina na entrega. O acompanhamento contínuo garante
+            que a marca evolua com consistência ao longo do tempo.
+          </p>
+        </div>
+        <div class="step-card fade-in" style="border-left: 2px solid var(--accent);">
+          <h3>Foco no momento certo</h3>
+          <p>
+            Neste momento, o objetivo não é sobrecarregar com informações,
+            mas garantir que a base seja construída com clareza. Cada fase
+            será detalhada no momento certo.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPECTATION -->
+  <section class="section section--alt" id="expectativa">
+    <div class="container">
+
+      <div class="expect-center fade-in">
+        <div class="label">Expectativa de Resultado</div>
+        <h2>Não se trata de promessas rápidas</h2>
+        <div class="divider divider--center"></div>
+        <p>
+          Resultados consistentes não acontecem do dia para a noite.
+          O objetivo é construir uma marca que resista ao tempo e
+          gere crescimento de forma sustentável.
+        </p>
+      </div>
+
+      <div class="expect-pillars fade-in">
+        <span class="pillar">Clara</span>
+        <span class="pillar">Bem posicionada</span>
+        <span class="pillar">Percebida com autoridade</span>
+        <span class="pillar">Sustentável no longo prazo</span>
+      </div>
+
+      <div class="expect-statement fade-in">
+        <p>
+          "Com consistência e aplicação correta, o crescimento passa
+          a ser consequência da estrutura construída."
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="encerramento">
+    <div class="container">
+      <div class="closing-inner fade-in">
+
+        <p class="closing-salutation">Doutora Nataly e Doutora Alana,</p>
+
+        <p>
+          Será uma honra e um prazer conduzir a construção deste projeto
+          junto com vocês.
+        </p>
+        <p>
+          Mais do que desenvolver uma marca, o objetivo aqui é estruturar
+          algo sólido, coerente e sustentável — que represente com clareza
+          o posicionamento de vocês no mercado jurídico.
+        </p>
+
+        <div class="divider divider--center"></div>
+
+        <p>
+          Fico no aguardo de um horário disponível ainda nesta semana
+          para realizarmos uma reunião de alinhamento desta proposta
+          pelo WhatsApp.
+        </p>
+        <p>
+          Nesse encontro, poderei explicar com mais profundidade a etapa
+          de diagnóstico, para que, na próxima semana, possamos iniciar
+          oficialmente o projeto.
+        </p>
+
+        <div class="cta-area">
+          <a href="https://wa.me/" class="btn" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Agendar reunião esta semana
+          </a>
+          <span class="cta-note">Iniciaremos oficialmente na próxima semana</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Proposta confidencial — elaborada exclusivamente para Dra. Alana e Dra. Nataly.</p>
+      <span class="signature">Estruturação de Marca · 2025</span>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
